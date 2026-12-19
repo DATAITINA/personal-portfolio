@@ -90,7 +90,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "David Itina · AI Engineer" },
+      { title: "David Itina · Entry-Level AI / ML Engineer" },
       { name: "author", content: "David Itina" },
       { property: "og:site_name", content: "David Itina" },
       { property: "og:locale", content: "en_NG" },

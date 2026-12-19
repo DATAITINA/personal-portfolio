@@ -3,8 +3,8 @@ import { PROFILE } from "@/data/portfolio";
 
 /* Facts only. Each number here is verified in data/portfolio.ts. */
 const PROOF = [
-  { value: "5", unit: "countries", label: "where parents use Kids Health Hub Africa" },
-  { value: "5", unit: "hours", label: "to build and deploy Customa, live" },
+  { value: "30/30", unit: "golden cases", label: "passing in Customa's evaluation harness" },
+  { value: "140+", unit: "tests", label: "across Customa on SQLite and PostgreSQL" },
   { value: "150+", unit: "students", label: "taught at a tech camp I led" },
 ];
 

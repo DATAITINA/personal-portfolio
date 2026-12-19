@@ -1,6 +1,6 @@
 # David Itina · Portfolio
 
-Personal portfolio of David Itina, AI Engineer.
+Personal portfolio of David Itina, Entry-Level AI / ML Engineer.
 
 **Live:** https://david-itina-portfolio.vercel.app
 
@@ -13,8 +13,7 @@ All copy lives in one file: [`src/data/portfolio.ts`](src/data/portfolio.ts).
   architecture diagram is drawn from the `diagram` field.
 - `MORE_WORK`, `PRINCIPLES` ("How I build"), `EXPERIENCE`, `EDUCATION`, `SKILLS`.
 
-Search the repo for `TODO(david)` to find facts that still need filling in. Only add numbers
-you can back up.
+Only add claims and numbers that are documented in the resume or otherwise verified.
 
 When you add a case study, also add its URL to [`public/sitemap.xml`](public/sitemap.xml).
 

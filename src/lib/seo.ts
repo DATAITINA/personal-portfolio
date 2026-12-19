@@ -28,7 +28,7 @@ export function pageHead({
       { property: "og:image:height", content: "630" },
       {
         property: "og:image:alt",
-        content: "David Itina, AI Engineer. I ship AI products that real people use.",
+        content: "David Itina, Entry-Level AI / ML Engineer.",
       },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@thedvditina" },

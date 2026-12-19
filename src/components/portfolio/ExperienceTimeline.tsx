@@ -34,7 +34,9 @@ export function ExperienceTimeline() {
           {EDUCATION.degree}{" "}
           <span className="font-normal text-muted-foreground">· {EDUCATION.school}</span>
         </h3>
+        <p className="mt-2 text-sm font-medium text-foreground">{EDUCATION.classification}</p>
         <p className="mt-2 max-w-3xl leading-relaxed text-foreground/90">{EDUCATION.note}</p>
+        <p className="mt-2 text-sm text-muted-foreground">NYSC: {EDUCATION.nysc}</p>
       </li>
     </ol>
   );

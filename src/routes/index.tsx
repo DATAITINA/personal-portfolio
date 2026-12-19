@@ -7,12 +7,13 @@ import { MoreWork } from "@/components/portfolio/MoreWork";
 import { HowIBuild } from "@/components/portfolio/HowIBuild";
 import { ExperienceTimeline } from "@/components/portfolio/ExperienceTimeline";
 import { Skills } from "@/components/portfolio/Skills";
+import { Certifications } from "@/components/portfolio/Certifications";
 import { Contact } from "@/components/portfolio/Contact";
 import { Footer } from "@/components/portfolio/Footer";
 import { CASE_STUDIES, EDUCATION, PROFILE, SITE_URL } from "@/data/portfolio";
 import { pageHead } from "@/lib/seo";
 
-const TITLE = `${PROFILE.name} · AI Engineer`;
+const TITLE = `${PROFILE.name} · Entry-Level AI / ML Engineer`;
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,7 +31,6 @@ export const Route = createFileRoute("/")({
           email: `mailto:${PROFILE.email}`,
           address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "NG" },
           alumniOf: { "@type": "CollegeOrUniversity", name: EDUCATION.school },
-          worksFor: { "@type": "Organization", name: "ITINA AI" },
           sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.x],
           knowsAbout: [
             "Large language models",
@@ -88,6 +88,14 @@ function Index() {
 
         <Section id="experience" eyebrow="Experience" title="Where I've done the work.">
           <ExperienceTimeline />
+        </Section>
+
+        <Section
+          id="certifications"
+          eyebrow="Certifications"
+          title="Formal learning, applied in public."
+        >
+          <Certifications />
         </Section>
 
         <Section

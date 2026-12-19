@@ -3,21 +3,21 @@
  *
  * Honesty rule: every claim below is either a fact David supplied or something
  * visible in his GitHub repos. Anything that would help but is not verified yet
- * is marked with a `TODO(david)` comment. Never fill a TODO with a guess.
+ * is verified. Never fill a gap with a guess.
  */
 
 export const SITE_URL = "https://david-itina-portfolio.vercel.app";
 
 export const PROFILE = {
   name: "David Itina",
-  title: "AI Engineer",
-  headline: { lead: "I ship AI products", emphasis: "that real people use." },
+  title: "Entry-Level AI / ML Engineer",
+  headline: { lead: "I build reliable AI systems", emphasis: "people can trust." },
   /** Follows "I'm David Itina, " in the hero. */
   intro:
-    "an AI engineer in Nigeria. I build LLM and RAG apps, put ML models behind real APIs, and design for the moment the AI gets it wrong.",
+    "an entry-level AI/ML engineer in Nigeria with hands-on experience building LLM applications, RAG systems, ML models and tested FastAPI services.",
   description:
-    "David Itina is an AI engineer in Nigeria who ships LLM and RAG apps, ML models in production and secure backends. Case studies: Kids Health Hub Africa, Customa, a fraud scoring service and real-time sign language recognition.",
-  location: "Lagos & Uyo, Nigeria",
+    "David Itina is an entry-level AI/ML engineer in Nigeria building LLM applications, retrieval systems, ML models and tested APIs. Portfolio projects include Kids Health Hub Africa, Customa, QPay Fraud Intelligence and real-time sign language recognition.",
+  location: "Lagos, Nigeria",
   email: "thedaviditina@gmail.com",
   github: "https://github.com/DATAITINA",
   githubHandle: "DATAITINA",
@@ -25,14 +25,9 @@ export const PROFILE = {
   linkedinHandle: "david-itina",
   x: "https://x.com/thedvditina",
   xHandle: "@thedvditina",
-  /*
-   * TODO(david): put your resume at public/David_Itina_Resume.pdf, then set this to
-   * "/David_Itina_Resume.pdf". While it is null, the resume button becomes a
-   * "Request resume" email link, so the site never shows a broken download.
-   */
   resumeUrl: null as string | null,
-  openTo: "AI Engineer · ML Engineer · LLM / Agents Engineer · Software Engineer",
-  workMode: "Remote or Nigeria",
+  openTo: "AI/ML Engineer · Data Scientist · Software Engineer",
+  workMode: "Trainee, internship or entry-level · Remote or Nigeria",
 };
 
 export type DiagramNodeKind = "actor" | "app" | "service" | "ai" | "data" | "guard" | "external";
@@ -87,22 +82,21 @@ export const CASE_STUDIES: CaseStudy[] = [
       "A live web app that gives parents evidence-based child health guidance, with an AI assistant grounded in WHO, UNICEF and AAP advice.",
     status: "Live",
     results: [
-      "Live PWA used by parents in 5 African countries",
+      "Co-founded and built a live early-launch assistant",
       "Answers grounded in WHO, UNICEF and AAP guidance",
-      "Urgent cases escalate to real healthcare professionals",
-      // TODO(david): add a usage number you can stand behind (parents, questions answered, return rate).
+      "Deterministic danger-sign screening sends urgent cases to a clinic",
     ],
     stack: ["React", "Vite", "PWA", "Supabase", "Gemini", "RAG"],
     links: [{ label: "Live app", href: "https://app.kidshealthhubafrica.com", kind: "live" }],
     problem:
       "Parents looking for child health advice online often find good guidance mixed with myths. A general chatbot can make that worse: it answers confidently even when it should not, and it cannot tell when a child needs a real clinician.",
-    // TODO(david): confirm your exact role (for example "Built the product end to end").
-    role: "Built the web app and its AI assistant.",
+    role: "Co-founder and AI engineer. Built the live assistant and its retrieval and safety layers.",
     built: [
-      "An installable web app (PWA) that parents open from a link, with no app store download.",
-      "A chat assistant that retrieves trusted guidance from WHO, UNICEF and AAP material and asks Gemini to answer only from it.",
-      "A safety layer: when a question points to something serious, the app escalates to real healthcare professionals instead of letting the model improvise.",
-      "A Supabase backend for the app's data.",
+      "A React and TypeScript app backed by Supabase Edge Functions and streamed structured JSON responses.",
+      "Retrieval over an audited evidence vault of WHO, UNICEF and AAP guidance.",
+      "Postgres retrieval filtered by child age, country and health topic, ranked by trigger terms, evidence type and priority, with broadened fallback search.",
+      "A WHO IMCI-aligned danger-sign screen that bypasses the model and directs parents to a clinic.",
+      "Abstention, citation grounding and unit-tested restrictions to retrieved evidence.",
     ],
     diagram: {
       stages: [["parent"], ["pwa"], ["safety", "retrieve"], ["human", "gemini"], ["answer"]],
@@ -123,7 +117,6 @@ export const CASE_STUDIES: CaseStudy[] = [
         { from: "safety", to: "human", dashed: true },
         { from: "gemini", to: "answer" },
       ],
-      // TODO(david): if you want more detail here, name the vector store and where retrieval runs.
       caption:
         "Questions that need a clinician are escalated to a person (dashed path). The rest are answered from retrieved guidance, not from the model's memory.",
     },
@@ -153,12 +146,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     kicker: "AI agents · FastAPI · Hackathon",
     oneLiner:
       "QR loyalty and AI characters for Nigerian food vendors. Customers scan, a character greets them by name, and repeat visits earn a free plate.",
-    status: "Live · built in a 5-hour hackathon",
+    status: "Decennium Sprint · Oct 2026",
     results: [
-      "Built and deployed in a 5-hour live hackathon",
-      "Live web app and public API docs",
-      "Keeps working when the AI is down",
-      // TODO(david): add the hackathon result (placing or judges' feedback) if you want it shown.
+      "30/30 golden cases passing in the evaluation harness",
+      "140+ pytest tests across SQLite and PostgreSQL",
+      "Rule-based fallback keeps the product usable when the model is unavailable",
     ],
     stack: [
       "Python",
@@ -176,16 +168,15 @@ export const CASE_STUDIES: CaseStudy[] = [
       { label: "GitHub", href: "https://github.com/DATAITINA/customa", kind: "code" },
     ],
     problem:
-      "Food vendors in Uyo told us their biggest daily worry is getting enough customers, so the food they cook sells out instead of going to waste. They know regulars by face, not by name, and paper stamp cards get lost or faked.",
-    // TODO(david): if this was a team build, name the team size and your exact part.
-    role: "Built and deployed it live inside the 5-hour hackathon window, on KodeHauz's MSFLib framework.",
+      "Food vendors need a repeat-customer experience that does not depend on lost paper stamp cards or fake visits. Customers also need useful, accurate conversations about a stand's menu.",
+    role: "Built and deployed the full-stack AI character and loyalty platform for food vendors.",
     built: [
       "A QR flow: the customer scans the stand's code, the stand's own AI character greets them (by name from the second visit) and counts the plate.",
       "A stamp card: every 6th plate earns a jara, a free extra portion, redeemed once with a one-time code.",
-      "Vendor sign-in with JWT, token revocation on logout, and one workspace per vendor, so a vendor only ever sees their own stand.",
-      "Repeat-scan blocking: one plate per time window per customer, checked with a database row lock so double taps cannot count twice.",
-      "A vendor AI helper that answers questions about the stand using read-only tools over that stand's own numbers.",
-      "A non-AI fallback: if the AI is down or has no key, the character answers from the real menu instead of failing.",
+      "Grounded prompts and guardrails prevent invented prices and personal-data requests; LLM calls use an 8-second timeout.",
+      "Token and latency logging, plus a rule-based fallback when OpenAI is unavailable.",
+      "A vendor AI agent with read-only, stand-scoped tools.",
+      "HMAC-hashed phone numbers, bcrypt PINs and signed webhooks protect account and integration flows.",
     ],
     diagram: {
       stages: [["customer"], ["web"], ["api"], ["rules", "llm"], ["db", "fallback"]],
@@ -235,21 +226,21 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "fraud-intelligence",
-    title: "Fraud Intelligence System for QPay",
+    title: "QPay Fraud Intelligence",
     kicker: "ML · Risk · FastAPI",
     oneLiner:
       "A fraud scoring service for offline QR payments: hard rules first, then a PyTorch risk model, served from a Dockerized FastAPI API.",
     status: "Independent project",
     results: [
-      "99.1% validation accuracy on synthetic data",
-      "Trained on 8,000 synthetic transactions, 131 features",
-      "Dockerized API with a pytest suite",
+      "PyTorch MLP trained over 131 engineered features",
+      "Hard-rule gates block risky offline QR payments before approval",
+      "Dockerized API, in-memory model cache and GitHub Actions pytest CI",
     ],
     stack: ["Python", "PyTorch", "FastAPI", "Docker", "PostgreSQL", "pytest"],
     links: [
       {
         label: "GitHub",
-        href: "https://github.com/DATAITINA/my-ai-journey/tree/main/fraud-intelligence-system",
+        href: "https://github.com/DATAITINA/qpay-fraud-intelligence",
         kind: "code",
       },
     ],
@@ -294,7 +285,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       {
         title: "Be honest about the data",
-        body: "The model is trained and validated on synthetic data. 99.1% there says the pipeline works. It does not say how it would do on real fraud, and I do not claim that.",
+        body: "The implementation uses a shared feature schema for training and serving and keeps model caching separate from the deterministic payment gates. Real-world performance should be evaluated separately on representative labelled data.",
       },
     ],
     improveNext: [
@@ -309,14 +300,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Real-Time Sign Language Recognition",
     kicker: "Computer vision · Final year project",
     oneLiner:
-      "Turns 7 hand gestures into speech in real time, using MediaPipe hand tracking, a MobileNetV2 CNN in TensorFlow/Keras, and gTTS.",
+      "Turns 7 everyday hand gestures into speech in real time, using MediaPipe, OpenCV and a fine-tuned ResNet50 CNN.",
     status: "Final year project · Covenant University",
     results: [
       "7 gestures recognised in real time",
-      "Gesture to spoken word, end to end",
-      // TODO(david): add the model's test accuracy and the size of the test set.
+      "Recognised gestures converted to spoken words with gTTS",
+      "3,500-image custom dataset",
     ],
-    stack: ["Python", "TensorFlow / Keras", "MobileNetV2", "MediaPipe", "OpenCV", "gTTS"],
+    stack: ["Python", "TensorFlow / Keras", "ResNet50", "MediaPipe", "OpenCV", "gTTS"],
     links: [
       {
         label: "Project record",
@@ -334,7 +325,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     role: "Sole author. Final year project for my B.Sc. in Industrial Mathematics.",
     built: [
       "A webcam pipeline that finds the hand with MediaPipe and crops it.",
-      "A MobileNetV2-based CNN, trained in TensorFlow/Keras, that classifies 7 gestures.",
+      "A pretrained ResNet50 fine-tuned with transfer learning and dropout regularisation, trained on 3,500 custom images.",
       "Speech output with gTTS, so each recognised gesture is spoken aloud.",
     ],
     diagram: {
@@ -343,7 +334,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { id: "cam", label: "Webcam", sub: "OpenCV frames", kind: "actor" },
         { id: "hand", label: "Hand tracking", sub: "MediaPipe", kind: "service" },
         { id: "prep", label: "Preprocess", sub: "crop · resize", kind: "service" },
-        { id: "cnn", label: "MobileNetV2", sub: "7 classes · Keras", kind: "ai" },
+        { id: "cnn", label: "ResNet50", sub: "7 classes · fine-tuned", kind: "ai" },
         { id: "speech", label: "Speech", sub: "gTTS", kind: "app" },
       ],
       edges: [
@@ -357,8 +348,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     decisions: [
       {
-        title: "MobileNetV2 for speed",
-        body: "Real time matters more than squeezing out the last point of accuracy. MobileNetV2 is light enough to keep up with a live webcam.",
+        title: "Transfer learning for a focused dataset",
+        body: "A pretrained ResNet50 was fine-tuned on a custom 3,500-image dataset, with dropout regularisation for the seven-phrase vocabulary.",
       },
       {
         title: "Track the hand before classifying",
@@ -405,7 +396,6 @@ export const MORE_WORK: MoreWork[] = [
     title: "SMS Spam Detector",
     body: "NLTK preprocessing, TF-IDF features and logistic regression. 97% accuracy on a 111-message test set. Built at KodeHauz.",
     stack: ["NLTK", "scikit-learn"],
-    // TODO(david): add a repo or demo link if this is public.
   },
   {
     title: "Dokusure",
@@ -470,28 +460,15 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
-    org: "ITINA AI",
-    role: "Founder",
-    place: "Nigeria",
-    period: "2026 – Present",
-    points: [
-      "Started ITINA AI as the home for my independent AI product work.",
-      "Design, build and deploy each product end to end: LLM features, FastAPI or Supabase backends, React front ends, Vercel hosting.",
-      // TODO(david): name the products shipped under ITINA AI and one concrete result for each.
-    ],
-  },
-  {
     org: "KodeHauz",
-    role: "AI/ML Engineer Research Intern",
-    place: "Eket, Nigeria",
+    role: "Data Science, AI & ML Trainee (Research)",
+    place: "Eket, Akwa Ibom State, Nigeria",
     period: "Mar 2025 – Sep 2025",
     points: [
       "Built an SMS spam detector with NLTK, TF-IDF and logistic regression: 97% accuracy on 111 test messages.",
-      "Trained and compared 10+ scikit-learn models (linear, polynomial, Ridge, Lasso, ElasticNet, logistic regression, k-NN, Naive Bayes, SVM, Perceptron). Tuned them with GridSearchCV and RandomizedSearchCV and judged them on F1, ROC-AUC, R² and RMSE.",
-      "Shipped Python/FastAPI services that moved models out of notebooks and into APIs other apps could call.",
-      "Built a Streamlit sign language translator with TensorFlow, OpenCV and text-to-speech.",
-      "Did EDA and feature engineering on real datasets (forest fires, house prices, student performance), from CSV, SQLite and MongoDB.",
-      "Led a 1-month Holiday Tech Camp for 150+ students (AI, Python, web, Arduino robotics). It ended with students building their own object-detection robots.",
+      "Trained and compared 10+ scikit-learn models including regularised regression, logistic regression, k-NN, Naive Bayes and SVM; tuned with GridSearchCV and evaluated with F1, ROC-AUC, R-squared and RMSE.",
+      "Ran EDA and feature engineering on real datasets with pandas and seaborn using CSV, SQLite and MongoDB.",
+      "Led a 1-month tech camp covering AI, Python and Arduino robotics for 150+ students, from curriculum design to object-detection robots.",
     ],
   },
 ];
@@ -500,8 +477,33 @@ export const EDUCATION = {
   school: "Covenant University",
   degree: "B.Sc. Industrial Mathematics",
   period: "Sep 2022 – Jul 2026",
-  note: "Final year project: real-time sign language recognition with CNNs.",
+  classification: "Second Class Upper (2:1)",
+  note: "Coursework: Linear Algebra, Probability & Statistics, Multivariable Calculus and Numerical Optimization.",
+  nysc: "Not yet served",
 };
+
+export type Certification = {
+  name: string;
+  issuer: string;
+  date: string;
+  detail?: string;
+  href?: string;
+};
+
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: "Complete Data Science, Machine Learning, Deep Learning & NLP Bootcamp",
+    issuer: "Udemy · Krish Naik",
+    date: "Nov 2026",
+    detail: "101.5 hours",
+    href: "https://ude.my/UC-9879f3a9-d680-4df7-be91-a2318b8ac637",
+  },
+  {
+    name: "Intro to Deep Learning",
+    issuer: "Kaggle Learn",
+    date: "Jun 2025",
+  },
+];
 
 export type Skill = { name: string; proof: { label: string; slug?: string }[] };
 
@@ -519,6 +521,12 @@ export const SKILLS: { category: string; items: Skill[] }[] = [
         proof: [{ label: "KHHA", slug: "kids-health-hub-africa" }, { label: "Food RAG" }],
       },
       { name: "LangChain", proof: [{ label: "Food RAG" }, { label: "Customa", slug: "customa" }] },
+      { name: "OpenAI API", proof: [{ label: "Customa", slug: "customa" }] },
+      {
+        name: "Pydantic structured outputs",
+        proof: [{ label: "KHHA", slug: "kids-health-hub-africa" }],
+      },
+      { name: "LLM evaluation", proof: [{ label: "Customa", slug: "customa" }] },
       { name: "FAISS", proof: [{ label: "Food RAG" }] },
       { name: "Tool-using agents", proof: [{ label: "Customa", slug: "customa" }] },
       {
@@ -541,13 +549,28 @@ export const SKILLS: { category: string; items: Skill[] }[] = [
       { name: "scikit-learn", proof: [{ label: "KodeHauz" }, { label: "FWI" }] },
       { name: "NLP (NLTK, TF-IDF)", proof: [{ label: "Spam detector" }] },
       { name: "Model evaluation", proof: [{ label: "KodeHauz" }] },
+      { name: "Hyperparameter tuning", proof: [{ label: "KodeHauz" }] },
+    ],
+  },
+  {
+    category: "Data science",
+    items: [
+      { name: "pandas", proof: [{ label: "KodeHauz" }] },
+      { name: "seaborn", proof: [{ label: "KodeHauz" }] },
+      {
+        name: "Feature engineering",
+        proof: [{ label: "KodeHauz" }, { label: "Fraud", slug: "fraud-intelligence" }],
+      },
+      { name: "Exploratory data analysis", proof: [{ label: "KodeHauz" }] },
+      { name: "Power BI", proof: [{ label: "Skills" }] },
+      { name: "Excel", proof: [{ label: "Skills" }] },
     ],
   },
   {
     category: "Computer vision",
     items: [
       {
-        name: "CNNs / MobileNetV2",
+        name: "CNNs / ResNet50",
         proof: [{ label: "Sign language", slug: "sign-language-recognition" }],
       },
       { name: "MediaPipe", proof: [{ label: "Sign language", slug: "sign-language-recognition" }] },
@@ -573,8 +596,10 @@ export const SKILLS: { category: string; items: Skill[] }[] = [
         ],
       },
       { name: "Supabase", proof: [{ label: "KHHA", slug: "kids-health-hub-africa" }] },
-      { name: "JWT auth", proof: [{ label: "Customa", slug: "customa" }] },
+      { name: "PL/pgSQL", proof: [{ label: "KHHA", slug: "kids-health-hub-africa" }] },
+      { name: "SQL", proof: [{ label: "KodeHauz" }] },
       { name: "Docker", proof: [{ label: "Fraud", slug: "fraud-intelligence" }] },
+      { name: "GitHub Actions", proof: [{ label: "Fraud", slug: "fraud-intelligence" }] },
       {
         name: "pytest",
         proof: [
