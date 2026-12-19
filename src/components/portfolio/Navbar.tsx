@@ -69,7 +69,7 @@ export function Navbar() {
             alt="David Itina DI Logo"
             width={44}
             height={44}
-            className="size-9 shrink-0 object-contain sm:size-10 lg:size-11"
+            className="size-9 shrink-0 object-contain dark:invert sm:size-10 lg:size-11"
           />
           <span className="truncate">{PROFILE.name}</span>
         </a>
