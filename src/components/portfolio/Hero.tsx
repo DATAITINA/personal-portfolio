@@ -32,7 +32,7 @@ function ResumeButton() {
 
 export function Hero() {
   return (
-    <section id="top" className="container-page pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <section id="top" className="container-page pt-20 pb-16 sm:pt-36 sm:pb-24">
       <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16">
         <div className="rise-in">
           <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground shadow-[var(--shadow-sm)]">
