@@ -111,7 +111,7 @@ export function Navbar() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-border bg-background lg:hidden"
+        className="max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden"
       >
         <ul className="container-page flex flex-col py-3">
           {LINKS.map((l) => (
