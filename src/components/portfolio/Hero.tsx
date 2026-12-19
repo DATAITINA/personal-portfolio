@@ -86,7 +86,7 @@ export function Hero() {
             />
             <img
               src="/images/david-itina-800.jpg"
-              alt="David Itina, standing outside a campus building"
+              alt="David Itina wearing a navy suit"
               width={800}
               height={1000}
               fetchPriority="high"
