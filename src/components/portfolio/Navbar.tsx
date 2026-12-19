@@ -64,12 +64,13 @@ export function Navbar() {
           className="flex min-w-0 items-center gap-2.5 font-medium tracking-tight text-foreground"
           aria-label={`${PROFILE.name}, home`}
         >
-          <span
-            aria-hidden="true"
-            className="grid size-8 shrink-0 place-items-center rounded-md bg-foreground font-mono text-[0.7rem] font-semibold text-background"
-          >
-            DI
-          </span>
+          <img
+            src="/di-logo.png"
+            alt="David Itina DI Logo"
+            width={44}
+            height={44}
+            className="size-9 shrink-0 object-contain sm:size-10 lg:size-11"
+          />
           <span className="truncate">{PROFILE.name}</span>
         </a>
 

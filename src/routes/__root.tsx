@@ -108,7 +108,7 @@ export const Route = createRootRoute({
       })),
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico", sizes: "32x32" },
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/di-logo.png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       // Credentials let the manifest load on password-protected preview deploys too.
       { rel: "manifest", href: "/site.webmanifest", crossOrigin: "use-credentials" as const },
